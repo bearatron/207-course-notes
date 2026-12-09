@@ -2,28 +2,34 @@ public class Rectangle {
     private double width;
     private double height;
 
-    public Rectangle(double w,double h){
-        this.width=w;
-        this.height=h;
-    }
-
-    public double area(){
-        return width*height;
+    public Rectangle(double w, double h) {
+        this.width = w;
+        this.height = h;
     }
 
     /**
-     * scales the rectangle
+     * Calculates the area.
+     * @return area
+     */
+    public double area() {
+        return width * height;
+    }
+
+    /**
+     * Scales the rectangle.
      * @param factor
      */
     public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
+      width *= factor;
+      height *= factor;
     }
 
-    public boolean isLargerThan(Rectangle other){
-        if(area() > other.area())
-            return true;
-        else
-            return false;
+    /**
+     * Check if this rectangle is larger than another.
+     * @param other
+     * @return whether this is larger than other
+     */
+    public boolean isLargerThan(Rectangle other) {
+        return area() > other.area();
     }
 }
